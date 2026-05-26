@@ -5,6 +5,7 @@ namespace App\Core;
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
 use App\Controllers\TripController;
+use App\Controllers\AdminController;
 
 class Router
 {
@@ -47,6 +48,46 @@ class Router
         if (preg_match('#^/trips/delete/([0-9]+)$#', $uri, $matches)) {
             $controller = new TripController();
             $controller->delete((int)$matches[1]);
+            return;
+        }
+
+        if ($uri === '/admin') {
+            $controller = new AdminController();
+            $controller->dashboard();
+            return;
+        }
+
+        if ($uri === '/admin/agencies') {
+            $controller = new AdminController();
+            $controller->agencies();
+        return;
+        }
+        if (preg_match('#^/admin/agencies/edit/([0-9]+)$#', $uri, $matches)) {
+            $controller = new AdminController();
+            $controller->editAgency((int)$matches[1]);
+            return;
+        }
+
+        if (preg_match('#^/admin/agencies/delete/([0-9]+)$#', $uri, $matches)) {
+            $controller = new AdminController();
+            $controller->deleteAgency((int)$matches[1]);
+            return;
+        }
+        if ($uri === '/admin/users') {
+            $controller = new AdminController();
+            $controller->users();
+            return;
+        }
+
+        if ($uri === '/admin/trips') {
+            $controller = new AdminController();
+            $controller->trips();
+            return;
+        }
+
+        if (preg_match('#^/admin/trips/delete/([0-9]+)$#', $uri, $matches)) {
+            $controller = new AdminController();
+            $controller->deleteTrip((int)$matches[1]);
             return;
         }
 

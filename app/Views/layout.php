@@ -24,6 +24,14 @@
 
                 <?php if (isset($_SESSION['user'])): ?>
 
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+
+                    <a href="/admin" class="btn btn-primary rounded-3">
+                        Dashboard admin
+                    </a>
+
+                <?php endif; ?>
+
                     <a href="/trips/create" class="btn btn-dark rounded-3">
                         Proposer un trajet
                     </a>
@@ -53,6 +61,42 @@
 
     <main class="container py-5 flex-grow-1">
 
+    <?php if (isset($_SESSION['success'])): ?>
+
+        <div class="alert alert-success alert-dismissible fade show">
+
+            <?= $_SESSION['success'] ?>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+            ></button>
+
+        </div>
+
+        <?php unset($_SESSION['success']); ?>
+
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['error'])): ?>
+
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            <?= $_SESSION['error'] ?>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+            ></button>
+
+        </div>
+
+        <?php unset($_SESSION['error']); ?>
+
+    <?php endif; ?>
+
         <?= $content ?>
 
     </main>
@@ -62,6 +106,10 @@
         © 2024 - CENEF - MVC PHP
 
     </footer>
+
+    <script
+        src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+    ></script>
 
 </body>
 

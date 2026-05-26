@@ -22,4 +22,24 @@ class User
 
         return $user ?: null;
     }
+    public static function getAll(): array
+    {
+        $pdo = Database::getConnection();
+
+        $sql = "
+            SELECT
+                id,
+                firstname,
+                lastname,
+                email,
+                phone,
+                role
+            FROM users
+            ORDER BY lastname ASC
+        ";
+
+        $statement = $pdo->query($sql);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

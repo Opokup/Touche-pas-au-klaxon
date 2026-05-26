@@ -7,6 +7,11 @@ use PDO;
 
 class Trip
 {
+    /**
+     * Récupère les trajets disponibles.
+     *
+     * @return array<int, array<string, mixed>>
+     */
     public static function getAvailableTrips(): array
     {
         $pdo = Database::getConnection();
@@ -75,8 +80,13 @@ class Trip
             'user_id' => $data['user_id'],
         ]);
     }
-
-    public static function findById(int $id): ?array
+    /**
+     * Récupère un trajet par son identifiant.
+     *
+     * @param int $id
+     * @return array<string, mixed>|null
+     */
+    public static function findById(int $id): ?array 
     {
         $pdo = Database::getConnection();
 
@@ -159,5 +169,43 @@ class Trip
         $statement->execute([
             'id' => $id
         ]);
+    }
+    public static function getAll(): array
+    {
+        $pdo = Database::getConnection();
+
+        $sql = "
+            SELECT
+                trips.id,
+
+                departure_agency.name AS departure_agency,
+                arrival_agency.name AS arrival_agency,
+
+                departure_datetime,
+                arrival_datetime,
+
+                total_places,
+                available_places,
+
+                users.firstname,
+                users.lastname
+
+            FROM trips
+
+            INNER JOIN agencies AS departure_agency
+                ON trips.departure_agency_id = departure_agency.id
+
+            INNER JOIN agencies AS arrival_agency
+                ON trips.arrival_agency_id = arrival_agency.id
+
+            INNER JOIN users
+                ON trips.user_id = users.id
+
+            ORDER BY departure_datetime ASC
+        ";
+
+        $statement = $pdo->query($sql);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 }
